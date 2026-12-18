@@ -17,6 +17,11 @@ class EmailController extends Controller
     public $defaultReplyTo;
 
     /**
+     * @var string|null ID komponen mailer. null = `graphMailer` bila terdaftar (kompatibel versi 0.x), selain itu `mailer`.
+     */
+    public $mailerComponent;
+
+    /**
      * Specify the behaviors for this controller.
      *
      * @return array behaviors
@@ -100,7 +105,7 @@ class EmailController extends Controller
         }
 
         try {
-            $message = Yii::$app->graphMailer->compose()
+            $message = $this->getMailer()->compose()
                 ->setFrom($from)
                 ->setTo($toDecoded)
                 ->setSubject($subject)
@@ -188,5 +193,17 @@ class EmailController extends Controller
         }
 
         return $decoded;
+    }
+
+    /**
+     * @return \yii\mail\MailerInterface
+     */
+    protected function getMailer()
+    {
+        $id = $this->mailerComponent;
+        if ($id === null) {
+            $id = Yii::$app->has('graphMailer') ? 'graphMailer' : 'mailer';
+        }
+        return Yii::$app->get($id);
     }
 }
