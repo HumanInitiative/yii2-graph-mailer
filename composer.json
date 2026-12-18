@@ -13,16 +13,35 @@
     "require": {
         "php": ">=7.4",
         "yiisoft/yii2": "^2.0.45",
-        "humaninitiative/msgraph": "dev-master"
+        "guzzlehttp/guzzle": "^6.5 || ^7.0 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.0"
     },
     "autoload": {
         "psr-4": {
             "humaninitiative\\graph\\mailer\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "humaninitiative\\graph\\mailer\\tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
     "extra": {
         "branch-alias": {
-            "dev-master": "1.0-dev"
+            "dev-master": "1.x-dev"
         }
     }
 }
